@@ -57,7 +57,7 @@ copied into [references/](references/) rather than borrowed at runtime.
 | PEB heatmap code | `bbt/reporters/core/peb_reporter.py` in the datascience checkout: `PebIssuedReporter.plot` and `heatmap_plot` |
 | Pagaya terms glossary | `pl-research-brain/raw/pagaya-terms-glossary.md` in the sibling `pl-research-brain` checkout (General Ops workspace) |
 | PM OPS DB | `1oQZu2lTz5gVkhRYmRrnelUyhXX182Eel52ju8DapQEE`, tabs `Agenda - PL+POS Pipeline` / `Agenda - Auto Pipeline` (direct read only for users who already have access) |
-| Agenda mirror (preferred lookup) | `1Jxn2Og2FNj1n74AkegHlPM8j3Pll9Oi1ob-Cis989v4`, tabs `PL_POS` / `AUTO` — read-only copy synced from the PM Ops DB agenda tabs; generic users need no PM Ops DB permission |
+| Agenda mirror (preferred lookup) | `1Jxn2Og2FNj1n74AkegHlPM8j3Pll9Oi1ob-Cis989v4`, tabs `PL_POS` / `AUTO` — read-only copy synced every 30 minutes from the PM Ops DB agenda tabs by [`apps-script/agenda-mirror-sync`](../../../apps-script/agenda-mirror-sync/) in this repo; generic users need no PM Ops DB permission |
 | PM Charter | `1EpFg5mT4xR3nz5ZVIknFAbqq17PmlhZ7PeJRhRlbBgQ` |
 | One Source of Truth | `1sjfJo5Ahsg7SUw-pLteqlF0O-ZL9exnaodtlqC3Nd-c` |
 | PL & POS forum Slack | [C0956AP5J8Y](https://pagaya.slack.com/archives/C0956AP5J8Y) |

@@ -21,6 +21,16 @@ Pagaya vocabulary is grounded in the `pl-research-brain` glossary
 Ops workspace). Both skills read the relevant glossary slice before asking
 topic-specific questions and flag undefined terms instead of inventing definitions.
 
+## Agenda mirror sync (Apps Script)
+
+The generator skill looks agenda items up in a researcher-facing mirror sheet
+(`1Jxn2Og2FNj1n74AkegHlPM8j3Pll9Oi1ob-Cis989v4`, tabs `PL_POS` / `AUTO`) so generic
+users need no PM Ops DB access. The mirror is kept current by the standalone Apps
+Script project whose canonical source lives in
+[`apps-script/agenda-mirror-sync/`](apps-script/agenda-mirror-sync/) (`Code.gs` +
+`INSTALL.md` there; refreshed every 30 minutes by a time trigger under the named
+owner who installed it).
+
 ## Provenance
 
 `presentation-generator` is adapted from the copy on the `presentation-reviewer`

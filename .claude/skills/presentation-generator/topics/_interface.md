@@ -9,13 +9,14 @@ A module supplies four things and nothing else:
 
 1. **Grill-me questions** — a fixed set, asked before anything is built.
 2. **Required content** — the supporting analysis this topic owes, beyond the template
-   slides that columns K–N select.
+   slides that the matched agenda row's flags select.
 3. **References** — topic-specific material, read only while the module is active.
 4. **Agreed compromises** — the decision ledger, which turns into defaults once the
    module reaches production.
 
-A module never selects template slides. Template slides come only from the PM OPS DB
-checkboxes in columns K–N, per [../references/template-catalog.md](../references/template-catalog.md).
+A module never selects template slides. Template slides come only from the matched
+agenda row's flags (agenda mirror or PM Ops DB), or from the manual `agenda-*` answers
+when there is no match, per [../references/template-catalog.md](../references/template-catalog.md).
 A module may *require additional supporting analysis*, and it may add verification
 checks, but it must not add, remove, or reorder a template slide.
 

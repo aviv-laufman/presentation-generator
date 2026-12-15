@@ -31,7 +31,7 @@ user, never invented here.
 1. User provides a topic type + one real topic instance with a notebook.
 2. This skill elicits the type's must-haves and nice-to-haves; the user approves the
    split (nice-to-haves never gate a build, and a module never selects template
-   slides — those come only from PM OPS DB columns K–N).
+   slides — those come only from the matched agenda row's flags, or the manual answers).
 3. One `presentation-generator` cycle runs with the type fixed; dispositions,
    signals, and compromises are captured in a cycle ledger.
 4. This skill emits `topics/<id>/module.md` at `status: building` for user approval.

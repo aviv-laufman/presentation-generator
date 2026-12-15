@@ -47,9 +47,10 @@ module. The main skill's prerequisites (`gws`, notebook, datascience checkout fo
   fallback, no ambiguity stop — the user names the type before anything is read.
 - **One topic type per run.** If a cycle reveals the provided type is really two
   types, stop, report the split, and let the user decide. Do not emit a merged module.
-- **A module never selects template slides.** Template slides come only from PM OPS DB
-  columns K–N (main skill step 4). Record the K–N values a cycle saw as observations
-  in the build log; never encode them as module requirements.
+- **A module never selects template slides.** Template slides come only from the
+  matched agenda row's flags — agenda mirror or PM Ops DB — or the manual `agenda-*`
+  answers when there is no match (main skill step 4). Record the flag values a cycle
+  saw as observations in the build log; never encode them as module requirements.
 - **Nice-to-have never silently becomes required.** Every elicited item is classified
   must-have or nice-to-have in front of the user. Nice-to-haves may inform a deck; they
   may not gate one.
@@ -140,7 +141,7 @@ every item marked **must-have** or **nice-to-have** — and let them correct the
 
 | ID | Question |
 |---|---|
-| `elicit-m01` | What supporting analysis does this type owe beyond the template slides columns K–N select? For each item, what makes it sufficient? |
+| `elicit-m01` | What supporting analysis does this type owe beyond the template slides the matched agenda flags select? For each item, what makes it sufficient? |
 | `elicit-m02` | What must the notebook contain for that analysis to be buildable? |
 | `elicit-m03` | Which type-specific questions must be answered before a deck of this type is worth building (beyond the main skill's core questions), and which of those are blocking? |
 | `elicit-m04` | What extra verification checks does this type need beyond the main skill's checklist? |
@@ -184,7 +185,7 @@ Capture a cycle ledger while it runs (in the working folder, next to the build l
 | Field | Capture |
 |---|---|
 | Signals observed | What in the notebook/context confirmed the provided type; what argued against it |
-| K–N values seen | Observed only — evidence for the build log, never a module rule |
+| Agenda flag values seen | Observed only (matched mirror row, or manual `agenda-*` answers) — evidence for the build log, never a module rule |
 | Item dispositions | Per must-have and nice-to-have: satisfied how / compromised (link the compromise) / dropped + reason |
 | Questions proven needed | Which elicited questions actually changed the deck, and which were noise |
 | Compromises agreed | Wording, rationale, approver — `run-only` unless the user states standing intent |
@@ -257,8 +258,8 @@ ledger is stable.
   Treat the first emitted module as a draft under review, and record what had to be
   corrected here on the next run.
 - **Inherits the main skill's known gaps** (unverified brand-template slide titles,
-  unverified K–N mapping, column M has no rule yet). A cycle that hits one of those
-  records it as a deviation; it does not silently work around it.
+  agenda headers re-validated per run, title-based SO/risk variants). A cycle that
+  hits one of those records it as a deviation; it does not silently work around it.
 - **Glossary coverage.** `pl-research-brain` may not define every term a new type
   needs. Undefined terms stay flagged open items in the module until the user (or a
   glossary update) settles them — do not invent definitions to close the gap.

@@ -28,7 +28,7 @@ memory. The number trace in particular is unrecoverable once the deck exists.
 | Topic description | user | |
 | Owner | user | |
 | Decision asked | user | |
-| PM OPS DB row | sheet `1oQZu...`, tab `Agenda - PL+POS Pipeline`, row <n> | K–N mapping confirmed from the header row: yes / supplied by hand |
+| Agenda row | agenda mirror `1Jxn2...` tab `PL_POS`/`AUTO` (or PM Ops DB tab), Agenda ID <id>, row <n> — or `manual (unverified against agenda)` | Official agenda title <verbatim>; flag headers confirmed: yes / manual `agenda-*` answers |
 | One Source of Truth | sheet `1sjfJo...`, tab `Source of Truth - <ASSET>` | pace updated <date> by <who> |
 
 ## Decisions and compromises
@@ -41,12 +41,12 @@ Entries with scope `default` were also appended to the module's `compromises.md`
 
 ## Templates selected
 
-| Column | Value | Template slides | Why |
+| Agenda flag | Value | Template slides | Why |
 |---|---|---|---|
-| K | Yes/No | | |
-| L | Yes/No | | which of Risk Budget Update / New to Risk Budget, and why |
-| M | Yes/No | | which of Swap-Out Segment / Swap-Out Segment Revisit, **asked because the rule is TBD**, and the user's answer |
-| N | Yes/No | | |
+| `is decision` | Yes/No | | |
+| `Risk Budget` | Yes/No | | which of Risk Budget Update / New to Risk Budget, and why (mirror-resolved, or Charter-slide-13 inference + user answer) |
+| `SO Punishment` | Yes/No | | which of Swap-Out Segment / Swap-Out Segment Revisit, and the basis (mirror-resolved, or asked on the manual path) |
+| `SI Segment` | Yes/No | | |
 
 Final slide order:
 

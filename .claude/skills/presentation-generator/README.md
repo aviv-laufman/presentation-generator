@@ -51,6 +51,6 @@ inference. The manual contract below is the same contract that skill writes agai
 Do not touch the core for a new module. A module that needs a core change is a sign the
 rule belongs in the core, not in the module — raise it rather than forking the workflow.
 
-**A module never selects template slides.** Those come only from PM OPS DB columns K–N,
+**A module never selects template slides.** Those come only from the matched agenda row's flags (agenda mirror / PM Ops DB, or the manual `agenda-*` answers),
 per [references/template-catalog.md](references/template-catalog.md). A module adds
 supporting analysis and checks; it does not add, remove, or reorder a template slide.

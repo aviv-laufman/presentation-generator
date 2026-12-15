@@ -4,8 +4,9 @@ description: >-
   Builds a Pagaya PL Asset Class forum deck from a Python notebook. Requires a
   notebook and will not generate a deck without one. Grills the author on the
   topic's fixed question set and agrees the acceptable compromises before
-  building, selects the required template slides from the PM OPS DB checkboxes in
-  columns K-N, proposes the most cost-effective build approach for approval, then
+building, matches the item in the agenda mirror (manual questions when there is no
+match), selects the required template slides from the agenda flags, proposes the most
+cost-effective build approach for approval, then
   builds a Google Slides deck in the user's My Drive and verifies every number
   against a notebook cell. Topic-specific requirements plug in as modules under
   topics/. Use when the user asks to generate, build, or draft a forum
@@ -55,7 +56,8 @@ copied into [references/](references/) rather than borrowed at runtime.
 | Heatmap style reference | Slide 10 of the brand template above. A mock; its values are not data |
 | PEB heatmap code | `bbt/reporters/core/peb_reporter.py` in the datascience checkout: `PebIssuedReporter.plot` and `heatmap_plot` |
 | Pagaya terms glossary | `pl-research-brain/raw/pagaya-terms-glossary.md` in the sibling `pl-research-brain` checkout (General Ops workspace) |
-| PM OPS DB | `1oQZu2lTz5gVkhRYmRrnelUyhXX182Eel52ju8DapQEE`, tab `Agenda - PL+POS Pipeline` |
+| PM OPS DB | `1oQZu2lTz5gVkhRYmRrnelUyhXX182Eel52ju8DapQEE`, tabs `Agenda - PL+POS Pipeline` / `Agenda - Auto Pipeline` (direct read only for users who already have access) |
+| Agenda mirror (preferred lookup) | `1Jxn2Og2FNj1n74AkegHlPM8j3Pll9Oi1ob-Cis989v4`, tabs `PL_POS` / `AUTO` — read-only copy synced from the PM Ops DB agenda tabs; generic users need no PM Ops DB permission |
 | PM Charter | `1EpFg5mT4xR3nz5ZVIknFAbqq17PmlhZ7PeJRhRlbBgQ` |
 | One Source of Truth | `1sjfJo5Ahsg7SUw-pLteqlF0O-ZL9exnaodtlqC3Nd-c` |
 | PL & POS forum Slack | [C0956AP5J8Y](https://pagaya.slack.com/archives/C0956AP5J8Y) |
@@ -80,7 +82,7 @@ Copy this checklist and track progress:
 - [ ] 1. Inputs: notebook (required) + context          -> gate 1
 - [ ] 2. Identify the topic, load its module            -> gate 2
 - [ ] 3. Grill me: questions + agreed compromises       -> gate 3
-- [ ] 4. Select template slides from columns K-N        -> gate 4
+- [ ] 4. Match the agenda item; select template slides from its flags -> gate 4
 - [ ] 5. Propose the build approach, get approval       -> gate 5
 - [ ] 6. Build the deck, tracing every number           -> gate 6
 - [ ] 7. Full verification of the finished deck
@@ -141,6 +143,7 @@ Then collect the rest of the context, in one prompt:
 | Field | What it is for |
 |---|---|
 | Business motivation | The why-now line in the Executive Summary. Starts from `open-01` |
+| Official agenda title | The item's exact title in the PM Ops agenda. **Ask for it, and probe:** if the user gives a working title or paraphrase, ask them to confirm the exact wording with the PM Ops team / agenda owner — do not silently rewrite it. Record it verbatim and use it for the step-4 agenda match and for slide titles. If it cannot be obtained yet, record the working title marked *unverified* and resolve the match at step 4 |
 | Topic description | The topic title and scope |
 | Owner | The execution owner — a named person, never a team |
 | Decision asked | What leadership is being asked to approve, reject, or choose. Starts from `open-02` |
@@ -161,17 +164,11 @@ topic in hand satisfies, using the notebook and the context from step 1.
 - **More than one match:** stop and ask which applies. Overlapping rules are a defect in
   the modules; report it.
 
-> **NEXT PHASE (inactive) — confirm the topic with the user.**
->
-> Today the notebook and the context are sufficient to identify the topic. In the next
-> phase, this step gains a confirmation before anything is generated: the agent presents
-> the candidate topic and asks the user to confirm it against either the PM OPS DB
-> agenda row (sheet `1oQZu2lTz5gVkhRYmRrnelUyhXX182Eel52ju8DapQEE`, tab
-> `Agenda - PL+POS Pipeline`) or the topic's message in Slack
-> [C0956AP5J8Y](https://pagaya.slack.com/archives/C0956AP5J8Y). The confirmed agenda row
-> is then the same row step 4 reads columns K–N from, so the two steps agree by
-> construction. **Do not implement this yet.** It is recorded here so the hook has a
-> known home.
+> The topic *type* is identified here from the module `match` rules. Confirming
+> which **agenda item** the user is presenting happens in step 4, against the
+> agenda mirror (or the PM Ops DB directly), using the official agenda title
+> collected in step 1 — the confirmed agenda row is then the same row step 4
+> reads its flags from, so the two steps agree by construction.
 
 → **Gate 2.**
 
@@ -232,25 +229,62 @@ Entry shape and the `default` versus `run-only` distinction are in
 
 ### Step 4 — Select the template slides
 
-**Only columns K–N of the topic's PM OPS DB agenda row decide this.** Not the topic type,
-not the loaded module, not whether the analysis is model-driven or a swap-out. A module
-may require extra supporting analysis; it may not add, remove, or reorder a template
-slide.
+**First ask the user which agenda item they are presenting.** Probe for the official
+agenda title (step 1: if they only have a working title, ask them to confirm the exact
+wording with the PM Ops team). Then look the item up, in this order:
 
-| Column | Template slides when `Yes` |
+1. **Agenda mirror sheet** (preferred — generic users need no PM Ops DB permission):
+   `1Jxn2Og2FNj1n74AkegHlPM8j3Pll9Oi1ob-Cis989v4`, tab `PL_POS` or `AUTO` by asset
+   class. Match by official title (exact after trimming whitespace and case).
+2. **PM Ops DB agenda tab directly** (`Agenda - PL+POS Pipeline` / `Agenda - Auto
+   Pipeline`), only if this user already has read access. Match the same way, by
+   header *name* — never by column position.
+
+If more than one row matches (same title, different forum dates or assets), present
+the candidates (Agenda ID, asset class, forum date) in AskQuestion and let the user
+pick. Never pick silently.
+
+**If a row matches:** bring what the tab says — report back the matched Agenda ID,
+forum date, and flags before proceeding: `is decision`, `Risk Budget`,
+`SO Punishment`, `SI Segment`, plus the mirror's precomputed
+`Required Template Slides` list and any `Launch Policy Overview` role for a
+policy/channel/flow title. On a matched row, use the mirror's required-slides list
+verbatim: its variant choice (Update/Revisit vs. standard) is already resolved by the
+sync from the official title. Do not re-ask those flags.
+
+Confirm the flag header names exist on the tab you read (sheets get columns inserted
+or renamed; the mirror sync stops loudly if its source headers move). If the headers
+are missing or the row cannot be read, fall through to the manual path below.
+
+**If nothing matches** (no candidate, the user rejects every candidate, the item is
+not in the agenda yet, or no sheet can be read): ask the user directly, in AskQuestion,
+offering any answer you can infer from the notebook, the title, or the Charter as the
+first option:
+
+| ID | Question |
 |---|---|
-| K | Executive Summary, Impact by Channel, PRT Distribution, plus Supporting Analysis |
-| L | Risk Budget Update **or** New to Risk Budget |
-| M | Swap-Out Segment **or** Swap-Out Segment Revisit |
-| N | Swap-In Segment |
+| `agenda-01` | Is this a **decision**? Will it require a policy change in production / leadership approval at the forum? |
+| `agenda-02` | Is this a **risk budget** item? First infer it from Charter slide 13, “Risk Budget \| Risk Categorization Guidelines” (`1EpFg5mT4xR3nz5ZVIknFAbqq17PmlhZ7PeJRhRlbBgQ`, slide `g3f67994b4a8_0_29`): classify the topic into a slide-13 scenario (pricing-change size band; segment swap-in by how well known the population is; new flow known/unknown; logic/servicing change). A scenario with downside penalty > 0% suggests Risk Budget = Yes; only 0% scenarios suggest No. Offer the inferred scenario + answer as the first option for the user to confirm or correct; if no scenario fits confidently, ask plainly |
+| `agenda-03` | Is this a **swap-out** (`SO Punishment`)? If yes: first-time swap-out, or a revisit/update (the title contains “update/revisit”, or a live swap-out returning for a verdict)? |
+| `agenda-04` | Is this a **swap-in** (`SI Segment`)? If yes: how well known is the incoming population (Charter slide 13: <12 months / 12–24 months / marginally known / unknown)? |
+| `agenda-05` | Does the title/topic involve a **policy, channel or flow launch** requiring the Launch Policy Overview slide? |
 
-Read the agenda tab's header row and confirm the K–N mapping before relying on it —
-sheets get columns inserted. If the sheet cannot be read, ask the user for the four
-values and record in the build log that the mapping was supplied by hand.
+Record the answers, any Charter-slide-13 inference and its basis, and
+`source: manual (unverified against agenda)` in the build log. Tell the user to have
+PM Ops register/confirm the official agenda title so future runs match automatically.
 
-**Column M is TBD.** There is no settled rule for Swap-Out Segment versus Swap-Out
-Segment Revisit. Whenever M is `Yes`, **flag it and ask**, and record the answer and the
-reason. Do not let it harden into a default.
+**Only the matched row's flags (or these manual answers) decide the template slides.**
+Not the topic type, not the loaded module, not whether the analysis is model-driven or
+a swap-out. A module may require extra supporting analysis; it may not add, remove, or
+reorder a template slide.
+
+| Agenda flag (header name) | Template slides when `Yes` |
+|---|---|
+| `is decision` | Executive Summary, Impact by Channel, PRT Distribution, plus Supporting Analysis |
+| `Risk Budget` | Risk Budget Update **or** New to Risk Budget (variant rule in the catalog) |
+| `SO Punishment` | Swap-Out Segment **or** Swap-Out Segment Revisit (variant rule in the catalog) |
+| `SI Segment` | Swap-In Segment |
+| title/topic is policy, channel or flow | Launch Policy Overview (Charter Cross-Asset slide) |
 
 Slide order within the topic:
 
@@ -282,7 +316,7 @@ Whichever approach is chosen, the charts are made by the agent per
 [references/charts.md](references/charts.md), never in the author's notebook.
 
 The right answer depends on how many charts the topic needs, how many template slides
-columns K–N selected, and how settled the content is. Recommend one, say why, and let
+the matched agenda flags selected, and how settled the content is. Recommend one, say why, and let
 the user choose. Do not start building before they do.
 
 → **Gate 5.**
@@ -293,6 +327,19 @@ Copy the brand template to the user's **personal My Drive**, keep and order the 
 slides, and remove the rest. Resolve template slide object IDs **at runtime by title
 match** and confirm the match before building on it; a hardcoded ID goes stale the first
 time someone reorders the template.
+
+**Required template slides are created from the Charter, per asset class.** The Charter
+(`1EpFg5mT4xR3nz5ZVIknFAbqq17PmlhZ7PeJRhRlbBgQ`) is the source of truth for which slide
+each role comes from: locate it in the item's asset section (`Auto Templates`,
+`PL Templates`, `POS Templates`), falling back to `Cross-Asset Templates` for Launch
+Policy Overview, PRT Distribution, the risk-budget slides and Supporting Analysis, and
+match by exact slide title role — never by slide number, and never the asset's
+`Decision/s` slide. In the working deck, the matching slide is the one with that title
+in the same asset section ([references/template-catalog.md](references/template-catalog.md)
+lists the verified section/titles). If the working deck has no such slide, or the title
+match is ambiguous, stop and report it — do not fabricate a slide or borrow another
+asset's version. Fill `[Insert Topic]` / `[Insert Channel Name]` placeholders with the
+official agenda title (or the confirmed working title, if unmatched) and channel.
 
 **The Executive Summary impact table is built with `impact-slide-creator`**, not by hand.
 That skill owns the per-asset-class column set, the diff arrows, the color direction, and
@@ -372,10 +419,15 @@ Report the deck URL, the working folder, and the open items.
   skill was written, so the template catalog carries the slide names as given rather than
   as read from the deck. Resolve object IDs at runtime by title match, and tell the user
   if a title does not match.
-- **The K–N column mapping is unverified** against the agenda tab's header row. Confirm
-  it at runtime; ask for the values if the sheet cannot be read.
-- **Column M has no rule yet** for Swap-Out Segment versus Swap-Out Segment Revisit. It
-  is asked every time, on purpose.
+- **Agenda flags are read by header name, at runtime.** Confirm the flag headers
+  (`is decision`, `Risk Budget`, `SO Punishment`, `SI Segment`) exist on the mirror or
+  PM Ops tab before relying on them; if they are missing or unreadable, step 4 falls
+  back to the manual `agenda-*` questions and marks the source unverified.
+- **Swap-out and risk-budget variants are resolved by title:** on a matched mirror row
+  the sync already chose Update/Revisit vs. the standard slide from the official title;
+  on the manual path the title-derived guess is offered first and the user confirms.
+  This replaced the earlier “ask every time” rule for `SO Punishment`; flag it if a
+  returning item's title carries no update/revisit wording.
 - **Chart generation is untested.** Reproducing data needs the notebook's data sources
   and the datascience venv on the machine running the skill. Poppins must be installed
   for matplotlib, and `PebIssuedReporter` heatmaps may need restyling to match slide 10 and the

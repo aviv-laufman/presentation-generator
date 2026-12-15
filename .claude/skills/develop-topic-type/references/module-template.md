@@ -42,7 +42,7 @@ IDs are `<id>-01` upward, never reused or renumbered.]
 
 ## Required content
 
-[Supporting analysis this type owes beyond the template slides columns K–N select.
+[Supporting analysis this type owes beyond the template slides the matched agenda flags select.
 Each item names what it is and what makes it sufficient.]
 
 ### Nice-to-have (optional — never gating)

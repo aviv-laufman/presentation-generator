@@ -46,14 +46,16 @@ work around it and do not carry the failure forward hoping a later step fixes it
 
 ### Gate 4 — Template selection
 
-- [ ] The K–N mapping was confirmed against the agenda tab's header row, or the values
-      were supplied by the user and that is recorded.
-- [ ] The selected slides follow only from columns K–N. No slide was added because of the
-      topic type or the module.
-- [ ] Where column M is `Yes`, the Swap-Out Segment versus Swap-Out Segment Revisit
-      choice was **asked**, not assumed. The rule is TBD.
-- [ ] Where column L is `Yes`, Risk Budget Update versus New to Risk Budget was decided
-      on whether the risk is already booked.
+- [ ] The flag header names were confirmed on the tab that was read (agenda mirror or
+      PM Ops DB), or the manual `agenda-*` path was used and recorded as unverified.
+- [ ] The selected slides follow only from the matched agenda row's flags (or the
+      manual answers). No slide was added because of the topic type or the module.
+- [ ] Where `SO Punishment` is `Yes`, the Swap-Out Segment versus Swap-Out Segment
+      Revisit choice came from the matched mirror row, or was **asked** on the manual
+      path — not assumed — and is recorded.
+- [ ] Where `Risk Budget` is `Yes`, Risk Budget Update versus New to Risk Budget was
+      decided on whether the risk is already booked (title-derived on the manual path,
+      user-confirmed).
 - [ ] The slide order matches [template-catalog.md](template-catalog.md).
 
 ### Gate 5 — Build approach
